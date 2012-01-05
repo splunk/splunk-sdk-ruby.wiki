@@ -1,1 +1,0 @@
-[Ruby SDK API Documentation](https://github.com/splunk/splunk-sdk-ruby/blob/master/doc/index.html)

@@ -42,7 +42,7 @@ these steps are only meant to be taken by the SDK maintainers.
     * Changelog is ready, includes a list of changes for the current version.
     * Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
     * The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
-    * Hand off to marketing to announce. See next section.
+* Hand off to marketing to announce. See next section.
 
 ### Announce!
 

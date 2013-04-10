@@ -7,10 +7,15 @@ these steps are only meant to be taken by the SDK maintainers.
 ### Prerequisites
 
 * Update changelog.
-* Run test suite on full test matrix (when it exists later on).
-* Run all examples (when they exist later on).
-* Run all dev.splunk.com code samples (when they exist later on).
+* Run test suite on full test matrix.
+* Run all examples.
+* Run all dev.splunk.com code samples.
 * Remove old temporary branches. This includes feature branches, old release branches, and most branches that have been merged to develop.
+* Verify with Docs team that:
+    * Readme is ready. For point releases, the version number needs to be updated at a minimum.
+    * Changelog is ready, includes a list of changes for the current version.
+    * Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
+    * The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
 
 ### Release Steps
 
@@ -20,7 +25,7 @@ these steps are only meant to be taken by the SDK maintainers.
 * Make sure the version number change didn't break anything:
     * Install the SDK in a clean VM and in a clean RVM instance of Ruby and clean gemset.
     * Run test suite.
-    * Run the SDK examples (when they exist later).
+    * Run the SDK examples.
 * Merge to `master` locally. Ensure the commit message is "Release 1.0".
     * `git checkout master`
     * `git merge --no-ff -m "Release 1.0" release/1.0`
@@ -38,11 +43,6 @@ these steps are only meant to be taken by the SDK maintainers.
 * Delete the release branch:
     * `git push origin :release/1.0`
     * `git branch -d release/1.0`
-* Later on when there are docs, Verify with Docs team that:
-    * Readme is ready. For point releases, the version number needs to be updated at a minimum.
-    * Changelog is ready, includes a list of changes for the current version.
-    * Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
-    * The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
 * Hand off to marketing to announce. See next section.
 
 ### Announce!

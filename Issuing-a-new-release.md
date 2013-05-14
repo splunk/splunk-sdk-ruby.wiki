@@ -4,46 +4,49 @@ These are instructions on the various steps necessary to cut out a new
 release of the Splunk Ruby SDK. Even though the instructions are public,
 these steps are only meant to be taken by the SDK maintainers.
 
-### Prerequisites
+### Dev phase 1:
 
-* Update changelog.
-* Run test suite on full test matrix.
-* Run all examples.
-* Run all dev.splunk.com code samples.
-* Remove old temporary branches. This includes feature branches, old release branches, and most branches that have been merged to develop.
-* Verify with Docs team that:
-    * Readme is ready. For point releases, the version number needs to be updated at a minimum.
-    * Changelog is ready, includes a list of changes for the current version.
-    * Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
-    * The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
+ Create release branch off of develop (`release/1.0`)
+1. Update the version number in `lib/splunk-sdk-ruby/version.rb`, `README.md`, and `splunk-sdk-ruby.gemspec`. Search for 0.8 in the whole SDK and fix any out of date version numbers.
+2. Remove old temporary branches. This includes feature branches, old release branches, and most branches that have been merged to develop.
+3. Update changelog.
+4. Run all examples.
+5. Run all dev.splunk.com code samples.
+6. Run test suite on full test matrix.
+7. Sign off on phase1 and hand off to technical writer.
 
-### Release Steps
+### Docs phase:
 
-* Create release branch off of develop (`release/1.0`)
-* Update the version number in `lib/splunk-sdk-ruby/version.rb`, `README.md`, and `splunk-sdk-ruby.gemspec`.
-* Search for 0.8 in the whole SDK and fix any out of date version numbers.
-* Make sure the version number change didn't break anything:
+8. Edit the developer's changelog updates.
+9. Check that the readme is ready.
+11. Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
+12. The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
+13. Sign off on docs and hand back to developer.
+
+### Developer phase 2:
+
+1. Make sure the version number change didn't break anything:
     * Install the SDK in a clean VM and in a clean RVM instance of Ruby and clean gemset.
     * Run test suite.
     * Run the SDK examples.
-* Merge to `master` locally. Ensure the commit message is "Release 1.0".
+2. Merge to `master` locally. Ensure the commit message is "Release 1.0".
     * `git checkout master`
     * `git merge --no-ff -m "Release 1.0" release/1.0`
-* Tag the above commit as `1.0`.
+3. Tag the above commit as `1.0`.
     * `git tag 1.0`
-* Push the `master` and the `1.0` tag to GitHub.
+4. Push the `master` and the `1.0` tag to GitHub.
     * `git push origin master`
     * `git push --tags`
-* Upload to RubyGems. In the SDK directory:
+5. Upload to RubyGems. In the SDK directory:
     * `gem update --system`
     * `gem build splunk-sdk-ruby.gemspec`
     * `gem push splunk-sdk-ruby-1.0.gem`
     * It will ask you for login info, which you can find on the
       internal [ESWiki](http://eswiki.splunk.com/Ruby_SDK_ERD#RubyGems).
-* Delete the release branch:
+6. Delete the release branch:
     * `git push origin :release/1.0`
     * `git branch -d release/1.0`
-* Hand off to marketing to announce. See next section.
+7. Sign off on release and hand off to marketing to announce. See next section.
 
 ### Announce!
 

@@ -17,11 +17,12 @@ these steps are only meant to be taken by the SDK maintainers.
 
 ### Docs phase:
 
-8. Edit the developer's changelog updates.
-9. Check that the readme is ready.
-11. Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
-12. The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
-13. Sign off on docs and hand back to developer.
+1. Edit the developer's changelog updates.
+2. Check that the readme is ready.
+3. Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
+4. The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
+5. Sign off on docs and hand back to developer.
+6. Generate an MD5 checksum for the final ZIP download.
 
 ### Developer phase 2:
 

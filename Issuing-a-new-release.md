@@ -6,7 +6,7 @@ these steps are only meant to be taken by the SDK maintainers.
 
 ### Dev phase 1:
 
- Create release branch off of develop (`release/1.0`)
+0. Create release branch off of develop (`release/1.0`)
 1. Update the version number in `lib/splunk-sdk-ruby/version.rb`, `README.md`, and `splunk-sdk-ruby.gemspec`. Search for 0.8 in the whole SDK and fix any out of date version numbers.
 2. Remove old temporary branches. This includes feature branches, old release branches, and most branches that have been merged to develop.
 3. Update changelog.

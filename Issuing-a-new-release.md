@@ -1,6 +1,6 @@
 # Splunk Ruby SDK Release Instructions
 
-These are instructions on the various steps necessary to cut out a new
+These are instructions on the various steps necessary to put out a new
 release of the Splunk Ruby SDK. Even though the instructions are public,
 these steps are only meant to be taken by the SDK maintainers.
 

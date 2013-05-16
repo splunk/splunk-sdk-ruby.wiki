@@ -22,7 +22,6 @@ these steps are only meant to be taken by the SDK maintainers.
 3. Dev Portal updates are ready to be pushed. For point releases, the "What's new" page needs to be updated at a minimum.
 4. The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
 5. Sign off on docs and hand back to developer.
-6. Generate an MD5 checksum for the final ZIP download.
 
 ### Developer phase 2:
 
@@ -47,14 +46,9 @@ these steps are only meant to be taken by the SDK maintainers.
 6. Delete the release branch:
     * `git push origin :release/1.0`
     * `git branch -d release/1.0`
-7. Verify with Docs team that:
-    * The ZIP file has been posted.
-    * Readme is ready. For point releases, the version number needs to be updated at a minimum.
-    * Changelog is ready, includes a list of changes for the current version.
-    * Dev Portal updates are ready to be pushed. For point releases, the "What's new" page and download links need to be updated at the very least.
-    * The API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
-8. Verify the posted ZIP:
-    * Download the ZIP and make sure the checksum matches the original file.
+7. Download a zip file of the repository from github. Rename it to splunk-sdk-ruby-1.0.zip.
+8. Calculate an MD5 sum of the zip file.
+9. Email zip file and MD5 sum of zip file to technical writers to post. [still need to fix this]
 9. Sign off on release and hand off to marketing to announce. See next section.
 
 ### Announce!

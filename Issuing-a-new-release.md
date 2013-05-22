@@ -19,6 +19,7 @@ be executed by the technical writer and developer together.
 3. Check that `README.md` is up to date.
 4. Run all the examples.
 5. Run all the dev.splunk.com code samples.
+5. Commit all changes you have made in this process to the `release/`*version* branch.
 3. Prepare all Dev Portal updates to be pushed. At a minimum the "What's new" page needs to be updated.
 4. Ensure that the API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
 1. Make sure the version number change didn't break anything:

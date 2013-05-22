@@ -46,7 +46,7 @@ be executed by the technical writer and developer together.
 7. Download a zip file of the repository from github. Rename it to splunk-sdk-*language*-*version*.zip.
 8. Calculate an MD5 sum of the zip file.
 10. [FIXME!] Queue the MD5 sum and zip file to be posted.
-9. Sign off on release and hand off to marketing to announce. See next section.
+9. Sign off on release and hand off to marketing to announce. Send email to `scrum-devplat` alias.
 
 ### Announce!
 

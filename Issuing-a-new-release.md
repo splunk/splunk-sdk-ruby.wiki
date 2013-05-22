@@ -38,6 +38,8 @@ be executed by the technical writer and developer together.
        * `gem push splunk-sdk-ruby-1.0.gem`
        * It will ask you for login info, which you can find on the
          internal [ESWiki](http://eswiki.splunk.com/Ruby_SDK_ERD#RubyGems).
+5. Check that the package uploaded to the package manager works.
+    * **Ruby**: In a clean VM, run `gem install splunk-sdk-ruby` to install the package, then in `irb`, run `require "splunk-sdk-ruby"`.
 6. Delete the release branch:
     * `git push origin :release/`*version*
     * `git branch -d release/`*version*

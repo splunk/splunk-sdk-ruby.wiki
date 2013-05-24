@@ -19,35 +19,35 @@ be executed by the technical writer and developer together.
 3. Check that `README.md` is up to date.
 4. Run all the examples.
 5. Run all the dev.splunk.com code samples.
-5. Commit all changes you have made in this process to the `release/`*version* branch.
-3. Prepare all Dev Portal updates to be pushed. At a minimum the "What's new" page needs to be updated.
-4. Ensure that the API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
-1. Make sure the version number change didn't break anything:
+6. Commit all changes you have made in this process to the `release/`*version* branch.
+7. Prepare all Dev Portal updates to be pushed. At a minimum the "What's new" page needs to be updated.
+8. Ensure that the API Reference (docs.splunk.com/Documentation/SDK) is ready to be published.
+9. Make sure the version number change didn't break anything:
     * **Ruby**: install the SDK in a clean VM and in a clean RVM instance of Ruby and clean gemset, run the test suite and the SDK examples.
-2. Merge to `master` locally. Ensure the commit message is "Release *version*".
+10. Merge to `master` locally. Ensure the commit message is "Release *version*".
     * `git checkout master`
     * `git merge --no-ff -m "Release `*version*`" release/`*version*
-3. Tag the above commit as *version*.
+11. Tag the above commit as *version*.
     * `git tag` *version*
-4. Push the `master` branch and the *version* tag to GitHub.
+12. Push the `master` branch and the *version* tag to GitHub.
     * `git push origin master`
     * `git push --tags`
-5. Upload to the relevant package manager.
+13. Upload to the relevant package manager.
     * **Ruby**: Upload to RubyGems. In the SDK directory:
        * `gem update --system`
        * `gem build splunk-sdk-ruby.gemspec`
        * `gem push splunk-sdk-ruby-1.0.gem`
        * It will ask you for login info, which you can find on the
          internal [ESWiki](http://eswiki.splunk.com/Ruby_SDK_ERD#RubyGems).
-5. Check that the package uploaded to the package manager works.
+14. Check that the package uploaded to the package manager works.
     * **Ruby**: In a clean VM, run `gem install splunk-sdk-ruby` to install the package, then in `irb`, run `require "splunk-sdk-ruby"`.
-6. Delete the release branch:
+15. Delete the release branch:
     * `git push origin :release/`*version*
     * `git branch -d release/`*version*
-7. Download a zip file of the repository from github. Rename it to splunk-sdk-*language*-*version*.zip.
-8. Calculate an MD5 sum of the zip file.
-10. [FIXME!] Queue the MD5 sum and zip file to be posted.
-9. Sign off on release and hand off to marketing to announce. Send email to `scrum-devplat` alias.
+16. Download a zip file of the repository from github. Rename it to splunk-sdk-*language*-*version*.zip.
+17. (Docs) Calculate MD5 & SHA-512 sums of the *final* zip file.
+18. (Web team) Queue the MD5 sum and zip file to be posted.
+19. Sign off on release and hand off to marketing to announce. Send email to `scrum-devplat` alias.
 
 ### Announce!
 

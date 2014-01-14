@@ -23,47 +23,7 @@ to be executed by the technical writer and developer together.
 7. Run all the dev.splunk.com code samples.
 8. Commit all changes you have made in this process to the `release/1.0.3` branch.
 9. Run the test matrix in continuous integration on the `release/1.0.3` branch. Fix anything that broke and rerun until it all passes.
-10. Run the following `bash` script (be sure to edit the username and password in the push command):
-
-        VERSION="1.0.3"
-        # Merge the release to the master branch.
-        git checkout master
-        git merge --no-ff -m "Release $VERSION" release/$VERSION
-        # Tag the commit as $VERSION
-        git tag $VERSION
-        # Push everything to GitHub
-        git push origin master
-        git push --tags
-        # Push to RubyGems
-        gem update --system
-        gem build splunk-sdk-ruby.gemspec
-        # Replace username and password with credentials from
-        #   http://eswiki.splunk.com/Ruby_SDK_ERD#RubyGems
-        echo -e 'username\npassword' | gem push splunk-sdk-ruby-$VERSION.gem
-        # Verify that the push worked.
-        pushd ~
-        rvm gemset create $VERSION-test-gemset
-        rvm gemset use $VERSION-test-gemset
-        gem install rake test-unit nokogiri splunk-sdk-ruby
-        if [ $VERSION = `ruby -e "require 'splunk-sdk-ruby'; puts Splunk::VERSION + \"\n\""` ]; then
-            # The push worked. Clean up.
-            yes | rvm gemset delete $VERSION-test-gemset
-            popd
-            git push origin :release/$VERSION
-            git branch -d release/$VERSION
-            # Back merge the release work to develop
-            git checkout develop
-            git merge master
-            git checkout master
-            cd ..
-            curl https://github.com/splunk/splunk-sdk-ruby/archive/master.zip -o splunk-sdk-ruby-$VERSION.zip
-            md5sum splunk-sdk-ruby-$VERSION.zip > splunk-sdk-ruby-$VERSION.zip.hashes
-            sha512sum splunk-sdk-ruby-$VERSION.zip >> splunk-sdk-ruby-$VERSION.zip.hashes
-        else
-            popd
-            echo 'Splunk SDK for Ruby $VERSION did not install from RubyGems! Something has gone wrong!'
-        fi
-     
+10. Run the `release.rb` script in the root of the SDK repository. You may need to pass it the RubyGems username and password via the `--username` and `--password` options. (Our Splunk username and password for RubyGems are on [ESWiki](http://eswiki.splunk.com/Ruby_SDK_ERD#RubyGems)).
 18. Send the hashes and the zip file to the technical writer to post.
 19. Push all doc updates to the web.
 20. Queue the MD5 sum and zip file to be posted.

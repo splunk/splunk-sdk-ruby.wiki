@@ -34,7 +34,7 @@ these steps are only meant to be taken by the SDK maintainers.
     * Run the test matrix in continuous integration on the `release/1.0.3` branch. Fix anything that broke and rerun until it all passes.
 * Run the release script
     * Run the `release.rb` script in the root of the SDK repository. 
-    * You may need to pass it the RubyGems username and password via the `--username` and `--password` options. (Our Splunk username and password for RubyGems are on [ESWiki](http://eswiki.splunk.com/Ruby_SDK_ERD#RubyGems)).
+    * You may need to pass it the RubyGems username and password via the `--username` and `--password` options. (Our Splunk username and password for RubyGems are on [Confluence](https://confluence.splunk.com/display/PROD/Ruby+SDK+ERD#RubySDKERD-RubyGems)).
 * Work with Docs team to:
     * Post ZIP file.
     * Update Readme. For point releases, the version number needs to be updated at a minimum.

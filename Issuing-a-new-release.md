@@ -19,8 +19,8 @@ these steps are only meant to be taken by the SDK maintainers.
 
 * Create a release branch off of `develop`. This avoids problems if anyone else is merging code into `develop` while you are trying to release.
     * `git checkout develop`
-    * `git branch release/1.0.3`
-    * `git checkout release/1.0.3`
+    * `git branch release/1.0.4`
+    * `git checkout release/1.0.4`
 * Update the version number in the places it appears in the SDK:
     * `lib/splunk-sdk-ruby/version.rb`
     * `README.md`
@@ -30,8 +30,8 @@ these steps are only meant to be taken by the SDK maintainers.
     * Run test suite.
     * Run the SDK examples.
 * Commit and run tests
-    * Commit all changes you have made in this process to the `release/1.0.3` branch.
-    * Run the test matrix in continuous integration on the `release/1.0.3` branch. Fix anything that broke and rerun until it all passes.
+    * Commit all changes you have made in this process to the `release/1.0.4` branch.
+    * Run the test matrix in continuous integration on the `release/1.0.4` branch. Fix anything that broke and rerun until it all passes.
 * Run the release script
     * Run the `release.rb` script in the root of the SDK repository. 
     * You may need to pass it the RubyGems username and password via the `--username` and `--password` options. (Our Splunk username and password for RubyGems are on [Confluence](https://confluence.splunk.com/display/PROD/Ruby+SDK+ERD#RubySDKERD-RubyGems)).

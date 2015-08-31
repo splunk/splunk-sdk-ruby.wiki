@@ -10,6 +10,7 @@ these steps are only meant to be taken by the SDK maintainers.
     * Update if necessary. (For example, the version numbers will need updating.)
     * For updates that could apply to other SDKs as well, update the release instructions page for every other SDK.
 * Update changelog.
+* Build the API docs `sudo gem install darkfish-rdoc && rdoc`
 * Run test suite on full test matrix.
 * Run all examples.
 * Run all dev.splunk.com code samples.
